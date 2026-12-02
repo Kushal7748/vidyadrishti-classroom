@@ -1,0 +1,11 @@
+{
+  "engine": "three.js-procedural",
+  "version": "2.0.0",
+  "description": "Lightweight procedural 3D classroom, teacher avatars, and classmate rigs built natively in Three.js for <10 MB portability and instant offline rendering.",
+  "assets": [
+    { "id": "classroom-env", "type": "procedural", "component": "src/components/world/Classroom.jsx" },
+    { "id": "teacher-male", "type": "procedural", "component": "src/components/world/Teacher.jsx" },
+    { "id": "teacher-female", "type": "procedural", "component": "src/components/world/FemaleTeacher.jsx" },
+    { "id": "classmates", "type": "procedural", "component": "src/components/world/Students.jsx" }
+  ]
+}

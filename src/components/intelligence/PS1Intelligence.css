@@ -1,0 +1,813 @@
+/* PS-1 Intelligence Additive Overlay Styles */
+
+.ps1-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 26, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 16px;
+  animation: ps1FadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ps1FadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ps1-overlay-container {
+  width: 100%;
+  max-width: 900px;
+  max-height: 88vh;
+  background: linear-gradient(135deg, rgba(20, 26, 46, 0.95), rgba(13, 17, 33, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(79, 134, 247, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Header */
+.ps1-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ps1-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ps1-badge {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.ps1-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+
+.ps1-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ps1-refresh-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ps1-refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.ps1-close-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  font-size: 1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.ps1-close-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* Tabs */
+.ps1-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 24px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-x: auto;
+}
+
+.ps1-tab {
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.ps1-tab:hover {
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ps1-tab.active {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* Content */
+.ps1-content {
+  padding: 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Cards */
+.ps1-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ps1-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ps1-card-header h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.ps1-card-tag {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ps1-card-tag.live-pulse {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  animation: pulseDot 1.2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Metrics Grid */
+.ps1-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.ps1-metric-box {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps1-metric-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.ps1-metric-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ps1-metric-sub {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.accent-green { color: #34d399; }
+.accent-blue  { color: #60a5fa; }
+.accent-amber { color: #fbbf24; }
+.accent-red   { color: #f87171; }
+.accent-cyan  { color: #38bdf8; }
+
+/* Callout */
+.ps1-callout {
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 3px solid #3b82f6;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.ps1-callout.info { border-left-color: #3b82f6; }
+.ps1-callout.warning { border-left-color: #f59e0b; }
+.ps1-callout.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem; }
+
+/* Path Comparison */
+.ps1-path-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ps1-path-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ps1-path-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.ps1-path-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.ps1-node {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+.ps1-node.highlight-rem {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.ps1-node.highlight-chk {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+/* Source List */
+.ps1-sources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ps1-source-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.ps1-source-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ps1-source-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.ps1-source-type {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.ps1-source-badge.trusted {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.ps1-source-badge.superseded {
+  background: rgba(148, 163, 184, 0.1);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+.ps1-educator-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ps1-action-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.ps1-chip-btn {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ps1-chip-btn:hover {
+  background: rgba(59, 130, 246, 0.3);
+}
+
+.ps1-chip-btn.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+
+/* Replanning Steps */
+.ps1-replanning-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.ps1-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.ps1-step-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #10b981);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps1-step-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.ps1-step-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.ps1-step-desc {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+/* Voice demo */
+.ps1-voice-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ps1-voice-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ps1-voice-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #f8fafc;
+  font-size: 0.82rem;
+}
+
+.ps1-voice-btn {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.ps1-voice-btn:hover { opacity: 0.9; }
+
+.ps1-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ps1-quick-chips button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 0.74rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ps1-quick-chips button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+}
+
+.ps1-voice-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ps1-voice-log-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.ps1-voice-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+}
+
+.ps1-voice-cmd { color: #f1f5f9; font-weight: 500; }
+.ps1-voice-intent { color: #60a5fa; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.ps1-voice-status { color: #34d399; }
+
+/* Floating HUD trigger button */
+.ps1-hud-trigger-btn {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.ps1-hud-trigger-btn:hover {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(59, 130, 246, 0.7);
+  color: #bfdbfe;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   DASHBOARD LIGHT MODE OVERRIDES (.ps1-dash-card)
+   Preserves card background while ensuring all text has crisp, high contrast.
+   ========================================================================== */
+
+.ps1-dash-card {
+  color: #0f172a;
+}
+
+/* Header & Controls */
+.ps1-dash-card h2,
+.ps1-dash-card .ps1-title {
+  color: #0f172a !important;
+}
+
+.ps1-dash-card .ps1-refresh-btn {
+  background: rgba(15, 23, 42, 0.05);
+  color: #334155;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  font-weight: 600;
+}
+
+.ps1-dash-card .ps1-refresh-btn:hover {
+  background: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+/* Tabs */
+.ps1-dash-card .ps1-tabs {
+  background: transparent;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.ps1-dash-card .ps1-tab {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.ps1-dash-card .ps1-tab:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.ps1-dash-card .ps1-tab.active {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.35);
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+/* Section Cards */
+.ps1-dash-card .ps1-card {
+  background: rgba(248, 250, 252, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.ps1-dash-card .ps1-card-header h3 {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-card-tag {
+  background: rgba(15, 23, 42, 0.06);
+  color: #475569;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  font-weight: 600;
+}
+
+/* Metrics Grid */
+.ps1-dash-card .ps1-metric-box {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.ps1-dash-card .ps1-metric-label {
+  color: #475569;
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-metric-sub {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.ps1-dash-card .accent-green { color: #059669; }
+.ps1-dash-card .accent-blue  { color: #2563eb; }
+.ps1-dash-card .accent-amber { color: #d97706; }
+.ps1-dash-card .accent-red   { color: #dc2626; }
+.ps1-dash-card .accent-cyan  { color: #0284c7; }
+
+/* Callouts */
+.ps1-dash-card .ps1-callout {
+  background: #eff6ff;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-left: 4px solid #2563eb;
+  color: #1e293b;
+}
+
+.ps1-dash-card .ps1-callout strong {
+  color: #0f172a;
+}
+
+.ps1-dash-card .ps1-callout.warning {
+  background: #fffbeb;
+  border-color: rgba(245, 158, 11, 0.25);
+  border-left-color: #d97706;
+  color: #92400e;
+}
+
+.ps1-dash-card .ps1-callout.warning strong {
+  color: #78350f;
+}
+
+/* Adaptive Path Nodes */
+.ps1-dash-card .ps1-path-label {
+  color: #334155;
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-node {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.ps1-dash-card .ps1-node.highlight-rem {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-node.highlight-chk {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  color: #1e40af;
+  font-weight: 700;
+}
+
+/* Source Trust */
+.ps1-dash-card .ps1-source-item {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.ps1-dash-card .ps1-source-title {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-source-type {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.ps1-dash-card .ps1-source-badge.trusted {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.3);
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-source-badge.superseded {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  font-weight: 600;
+}
+
+.ps1-dash-card .ps1-action-label {
+  color: #334155;
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-chip-btn {
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.ps1-dash-card .ps1-chip-btn:hover {
+  background: rgba(37, 99, 235, 0.2);
+}
+
+.ps1-dash-card .ps1-chip-btn.secondary {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+
+/* Replanning Status Steps */
+.ps1-dash-card .ps1-step {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.ps1-dash-card .ps1-step-name {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-step-desc {
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Voice Demo */
+.ps1-dash-card .ps1-voice-input {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+.ps1-dash-card .ps1-quick-chips button {
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #334155;
+  font-weight: 600;
+}
+
+.ps1-dash-card .ps1-quick-chips button:hover {
+  background: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+.ps1-dash-card .ps1-voice-log-title {
+  color: #475569;
+  font-weight: 700;
+}
+
+.ps1-dash-card .ps1-voice-entry {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.ps1-dash-card .ps1-voice-cmd {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.ps1-dash-card .ps1-voice-intent {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.ps1-dash-card .ps1-voice-status {
+  color: #059669;
+  font-weight: 700;
+}
+

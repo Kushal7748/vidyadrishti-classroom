@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --warm-ivory: #FAF7F2;
+  --warm-ivory-card: #F4EFE6;
+  --emerald-900: #022C22;
+  --emerald-800: #064E3B;
+  --emerald-700: #047857;
+  --vermillion: #E03622;
+  --vermillion-glow: rgba(224, 54, 34, 0.25);
+  --line: rgba(6, 78, 59, 0.12);
+  
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--warm-ivory);
+  color: var(--emerald-800);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF7F2;
+  overflow-x: hidden;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background-color: #FAF7F2;
+  color: #064E3B;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Regal Serif accents */
+.font-serif-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-mono-telemetry {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Warm Ivory Glassmorphism */
+.ivory-glass {
+  background: rgba(250, 247, 242, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(6, 78, 59, 0.12);
+}
+
+.ivory-glass-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ivory-glass-hover:hover {
+  background: rgba(254, 252, 248, 0.95);
+  border-color: rgba(224, 54, 34, 0.3);
+  box-shadow: 0 16px 36px -12px rgba(224, 54, 34, 0.12), 0 4px 16px rgba(6, 78, 59, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Vermillion Glow & Accent Buttons */
+.btn-vermillion {
+  background: linear-gradient(135deg, #FF4E3A 0%, #E03622 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px -4px rgba(224, 54, 34, 0.35);
+  transition: all 0.25s ease;
+}
+.btn-vermillion:hover {
+  background: linear-gradient(135deg, #FF5E4D 0%, #C52918 100%);
+  box-shadow: 0 10px 28px -4px rgba(224, 54, 34, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Vermillion Geometric Accent Rings */
+.vermillion-ring {
+  border: 2px solid #E03622;
+  box-shadow: 0 0 24px rgba(224, 54, 34, 0.25);
+}
+
+/* Subtle Geometric Pattern for Warm Ivory */
+.sacred-grid-bg {
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(6, 78, 59, 0.08) 1px, transparent 0),
+    radial-gradient(circle at 50% 50%, rgba(224, 54, 34, 0.03) 0%, transparent 60%);
+  background-size: 32px 32px, 100% 100%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(6, 78, 59, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 54, 34, 0.4);
+}

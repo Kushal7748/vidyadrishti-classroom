@@ -1,0 +1,112 @@
+/* full-screen pass-through layer (defeats the global #root > * sizing) */
+.overlays {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.gesture-panel {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-family: "Inter Tight", "Segoe UI", sans-serif;
+  pointer-events: none;
+}
+
+.gesture-panel .gesture-view,
+.gesture-panel .gesture-toggle {
+  pointer-events: auto;
+}
+
+.gesture-view {
+  position: relative;
+  width: 224px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.45);
+  background: #0f172a;
+}
+
+.gesture-canvas {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 3;
+}
+
+.gesture-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.85rem;
+  background: rgba(16, 20, 38, 0.85);
+}
+
+.gesture-legend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4px 6px;
+  font-size: 0.62rem;
+  color: #ffffffd9;
+  background: rgba(10, 14, 30, 0.72);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gesture-toggle {
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.3);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
+}
+
+.gesture-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.35);
+}
+
+.palm-cursor {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 3px solid #38e07d;
+  background: rgba(56, 224, 125, 0.25);
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.palm-cursor.pointing {
+  border-color: #5fd4ff;
+  background: rgba(95, 212, 255, 0.3);
+}
+
+.palm-cursor.clicking {
+  border-color: #c17bff;
+  background: rgba(193, 123, 255, 0.3);
+}
+
+.palm-cursor.pinching {
+  border-color: #ff5d5d;
+  background: rgba(255, 93, 93, 0.35);
+  transform: scale(0.7);
+}

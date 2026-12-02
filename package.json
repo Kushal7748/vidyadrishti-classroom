@@ -1,0 +1,45 @@
+{
+  "name": "vidyadrishti-3d",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n ai,web,landing -c yellow,cyan,magenta \"node proxy-server/proxy.js\" \"vite --port 5173 --strictPort\" \"npm --prefix frontend run dev\"",
+    "build": "vite build",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "test": "node tools/run_all_tests.cjs",
+    "preview": "vite preview",
+    "dev:web": "vite --port 5173 --strictPort",
+    "dev:ai": "node proxy-server/proxy.js",
+    "dev:landing": "npm --prefix frontend run dev"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@mediapipe/tasks-vision": "^0.10.35",
+    "@react-three/drei": "^9.102.6",
+    "@react-three/fiber": "^8.15.19",
+    "@remotion/player": "^4.0.489",
+    "@supabase/supabase-js": "^2.117.3",
+    "axios": "^1.6.8",
+    "mammoth": "^1.13.0",
+    "openai": "^4.29.2",
+    "pdf-parse": "^2.4.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.18.4",
+    "remotion": "^4.0.489",
+    "three": "^0.162.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^10.0.3",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.1",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.6",
+    "vite": "^5.2.0"
+  }
+}

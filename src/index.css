@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  --warm-ivory: #FAF7F2;
+  --warm-ivory-card: #F4EFE6;
+  --emerald-900: #022C22;
+  --emerald-800: #064E3B;
+  --emerald-700: #047857;
+  --vermillion: #E03622;
+  --vermillion-light: #FF4E3A;
+  --vermillion-glow: rgba(224, 54, 34, 0.28);
+  --line: rgba(6, 78, 59, 0.12);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--warm-ivory);
+  color: var(--emerald-800);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--warm-ivory);
+  color: var(--emerald-800);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+::selection {
+  background: rgba(224, 54, 34, 0.2);
+  color: var(--emerald-900);
+}
+
+#root > * {
+  width: 100%;
+  height: 100%;
+}

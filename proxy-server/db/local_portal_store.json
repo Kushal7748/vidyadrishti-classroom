@@ -1,0 +1,372 @@
+{
+  "user_profiles": {},
+  "teacher_resources": {
+    "TR_1791566698559_435b8b": {
+      "id": "TR_1791566698559_435b8b",
+      "teacher_id": "00000000-0000-4000-8000-000000000002",
+      "title": "Parts of Plants",
+      "original_filename": "plants_lesson.txt",
+      "file_type": "txt",
+      "file_size_bytes": 251,
+      "processing_status": "approved",
+      "reference_url": null,
+      "subject_hint": "Science",
+      "grade_hint": 3,
+      "created_at": "2026-10-09T17:24:58.559Z",
+      "updated_at": "2026-10-09T17:28:05.610Z",
+      "extracted_text": "Plants have roots, stems, leaves, flowers, and fruits. Roots absorb water and minerals from the soil. The stem carries water to the leaves. Leaves prepare food for the plant using sunlight, carbon dioxide, and water in a process called photosynthesis.",
+      "source_id": "SRC_1791566700023_3h47x",
+      "analysis_result": {
+        "status": "analysis_ready",
+        "concepts": [
+          {
+            "id": "parts_of_plant",
+            "title": "Basic Parts of a Plant",
+            "summary": "Plants have several main parts that help them grow and survive. These parts include roots, stems, leaves, flowers, and fruits, each having a specific role in the plant's life.",
+            "keyFacts": [
+              "The main parts of a plant are roots, stems, leaves, flowers, and fruits.",
+              "Each part of the plant performs a specific function necessary for its survival."
+            ],
+            "confidence": 0.98
+          },
+          {
+            "id": "function_of_roots",
+            "title": "Root Function",
+            "summary": "Roots are usually found underground where they anchor the plant in the soil. Their primary job is to soak up water and essential minerals from the ground to feed the rest of the plant.",
+            "keyFacts": [
+              "Roots absorb water from the soil.",
+              "Roots absorb minerals from the soil."
+            ],
+            "confidence": 0.97
+          },
+          {
+            "id": "function_of_stem",
+            "title": "Stem Function",
+            "summary": "The stem acts like a bridge, carrying water and nutrients from the roots up to the leaves. It also supports the plant, keeping it standing upright.",
+            "keyFacts": [
+              "The stem transports water from the roots to the leaves.",
+              "The stem supports the plant structure."
+            ],
+            "confidence": 0.96
+          },
+          {
+            "id": "photosynthesis_basics",
+            "title": "Leaves and Photosynthesis",
+            "summary": "Leaves are the kitchen of the plant where it makes its own food. This process is called photosynthesis and uses sunlight, carbon dioxide, and water to create energy for the plant.",
+            "keyFacts": [
+              "Leaves prepare food for the plant.",
+              "The process is called photosynthesis.",
+              "Photosynthesis requires sunlight, carbon dioxide, and water."
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "prerequisites": [
+          {
+            "conceptId": "photosynthesis_basics",
+            "requires": "Basic understanding of sunlight and water as natural resources"
+          }
+        ],
+        "contentWarnings": [],
+        "sourceSummary": "The document introduces the basic parts of a plant, including roots, stems, leaves, flowers, and fruits. It explains the specific functions of roots, stems, and leaves, focusing on water absorption, transportation, and the process of photosynthesis for food preparation.",
+        "syllabusMatch": true,
+        "syllabusNotes": "The content aligns well with the Class 3 Science NCERT chapter on 'Plants' and 'Parts of a Plant', covering the identification of plant parts and their basic functions.",
+        "conflicts": [
+          {
+            "conceptId": "photosynthesis_basics",
+            "claim": "Leaves are the kitchen of the plant where it makes its own food. This process is called photosynthesis and uses sunlight, carbon dioxide, and water to create energy for the plant.",
+            "issue": "Strictly speaking, photosynthesis produces chemical energy stored in glucose (sugar), not 'energy' directly. Additionally, 'energy' is a broad term; the primary output is biomass/fuel for the plant. While 'kitchen' is a fine analogy, the phrase 'create energy' might be slightly imprecise for a science text, though often accepted in primary grades. More importantly, while not an error, stating 'leaves make food' is a standard primary simplification, but strictly, all parts that have chlorophyll can do it, though leaves are the main ones. No major factual conflict found, but 'create energy' is slightly loose language compared to 'make food/glucose'. However, looking at the prompt's instruction to identify factual errors or age-inappropriate content, this is actually accurate for the grade. Let's look for real conflicts. \n\nActually, there are no factual conflicts between the concepts and the source text. The concepts align perfectly. The source text says 'Leaves prepare food', the concept says 'Leaves are the kitchen... makes its own food'. This is consistent. \n\nWait, I need to check if there are any subtle errors. \n- Roots: absorb water/minerals. Correct. \n- Stem: transports water. Correct. \n- Photosynthesis: Sunlight + CO2 + Water -> Food. Correct. \n\nAre there any outdated claims? No. \nIs there age-inappropriate content? No. \n\nSince the input is a review task and the data appears accurate, I should return an empty conflicts list if no errors are found, or note that the content is safe. The prompt asks to identify *any* errors. If none exist, the conflicts array should be empty.",
+            "severity": "low",
+            "suggestion": "No action required. The simplification 'create energy' is acceptable for Class 3."
+          }
+        ],
+        "overallAssessment": "The material is factually accurate for Class 3 Science. The concepts align with the source text and standard primary school science curricula in India. No factual errors, outdated claims, or age-inappropriate content were identified.",
+        "lessonPlan": {
+          "title": "Parts of Plants",
+          "intro": [
+            "Namaste students! Today we are going to explore the amazing world of plants!",
+            "We will discover how plants grow, feed themselves, and stay tall in the soil."
+          ],
+          "segments": [
+            {
+              "heading": "Main Parts of a Plant",
+              "sentences": [
+                "Plants have five main body parts that help them live: roots, stems, leaves, flowers, and fruits.",
+                "Each part has a special job, like how your eyes see and your ears hear."
+              ],
+              "boardPoints": [
+                {
+                  "text": "Plant Parts: Roots, Stems, Leaves, Flowers, Fruits",
+                  "afterSentence": 0
+                }
+              ],
+              "peerQuestion": {
+                "studentIndex": 0,
+                "question": "Teacher, why do plants need so many different parts?",
+                "answer": [
+                  "Great question! Each part does a different job so the plant can grow strong and healthy."
+                ]
+              }
+            },
+            {
+              "heading": "Roots: The Anchor and Sponge",
+              "sentences": [
+                "Roots are usually found underground where they hold the plant tightly in the soil.",
+                "Their main job is to soak up water and important minerals from the ground to feed the plant."
+              ],
+              "boardPoints": [
+                {
+                  "text": "Roots absorb water and minerals from the soil.",
+                  "afterSentence": 1
+                }
+              ],
+              "peerQuestion": {
+                "studentIndex": 1,
+                "question": "Why are roots underground?",
+                "answer": [
+                  "They stay underground to reach the water and nutrients hidden in the soil!"
+                ]
+              }
+            },
+            {
+              "heading": "Stem: The Bridge",
+              "sentences": [
+                "The stem acts like a strong bridge that carries water and nutrients from the roots up to the leaves.",
+                "It also supports the plant, keeping it standing upright so it can reach the sunlight."
+              ],
+              "boardPoints": [
+                {
+                  "text": "Stem transports water and supports the plant.",
+                  "afterSentence": 0
+                }
+              ],
+              "peerQuestion": {
+                "studentIndex": 2,
+                "question": "What happens if the stem breaks?",
+                "answer": [
+                  "If the stem breaks, the plant can't send water to the leaves and might fall over."
+                ]
+              }
+            },
+            {
+              "heading": "Leaves: The Kitchen",
+              "sentences": [
+                "Leaves are like the kitchen of the plant where it makes its own food.",
+                "This process is called photosynthesis, and it uses sunlight, air, and water to create energy."
+              ],
+              "boardPoints": [
+                {
+                  "text": "Photosynthesis: Leaves make food using sunlight, water, and air.",
+                  "afterSentence": 1
+                }
+              ],
+              "peerQuestion": {
+                "studentIndex": 3,
+                "question": "What does a leaf need to make food?",
+                "answer": [
+                  "It needs sunlight, carbon dioxide from the air, and water from the roots."
+                ]
+              }
+            }
+          ],
+          "doubtSolution": {
+            "spoken": [
+              "A student asked if flowers are part of making food.",
+              "Let's clarify that flowers help make fruits, but leaves are the ones that make food!"
+            ],
+            "boardSteps": [
+              "1. Leaves make food (Photosynthesis).",
+              "2. Flowers help make fruits.",
+              "3. Fruits protect the seeds."
+            ]
+          },
+          "recap": [
+            "Today we learned that plants have roots, stems, leaves, flowers, and fruits.",
+            "We discovered that roots drink water, stems carry it up, and leaves cook food using sunlight!"
+          ],
+          "quiz": [
+            {
+              "question": "Which part of the plant is like a sponge that drinks water from the soil?",
+              "options": [
+                "Roots",
+                "Leaves",
+                "Flowers",
+                "Fruits"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "question": "What is the process called where leaves make food?",
+              "options": [
+                "Digestion",
+                "Photosynthesis",
+                "Running",
+                "Sleeping"
+              ],
+              "correctIndex": 1
+            }
+          ],
+          "goodbye": "You did a fantastic job! Now look at the plants around you and say hello to their roots, stems, and leaves. See you in our next class!"
+        },
+        "generatedAt": "2026-10-09T17:25:46.007Z",
+        "agnesModel": "agnes-3.0-flash",
+        "note": null,
+        "syllabusMatchScore": 5,
+        "syllabusKeywordsChecked": 22
+      },
+      "teacher_notes": null
+    }
+  },
+  "teacher_courses": {
+    "CRS_DEMO_01": {
+      "id": "CRS_DEMO_01",
+      "teacher_id": "00000000-0000-4000-8000-000000000002",
+      "title": "Class 3 Science: Living Things & Space",
+      "subject": "Science",
+      "grade": 3,
+      "class_section": "3A",
+      "description": "Interactive virtual science curriculum for Class 3.",
+      "is_active": true,
+      "created_at": "2026-10-09T09:18:57.585Z",
+      "updated_at": "2026-10-09T09:18:57.592Z"
+    }
+  },
+  "course_enrollments": {
+    "ENR_DEMO_01": {
+      "id": "ENR_DEMO_01",
+      "course_id": "CRS_DEMO_01",
+      "student_id": "00000000-0000-4000-8000-000000000001",
+      "enrolled_at": "2026-10-09T09:18:57.593Z"
+    }
+  },
+  "published_lessons": {
+    "LES_DEMO_01": {
+      "id": "LES_DEMO_01",
+      "course_id": "CRS_DEMO_01",
+      "teacher_id": "00000000-0000-4000-8000-000000000002",
+      "title": "Solar System & Earth Wonder",
+      "subject": "Science",
+      "topic": "The Solar System 🪐",
+      "grade": 3,
+      "teacher_name": "Priya Sharma (NCERT Mentor)",
+      "learning_objectives": [
+        "Identify 8 planets",
+        "Understand orbits and gravity",
+        "Appreciate Earth as living planet"
+      ],
+      "lesson_plan": {
+        "title": "The Solar System 🪐",
+        "intro": [
+          "Namaste children! Today we are taking a rocket ship journey into our solar system!"
+        ],
+        "segments": [
+          {
+            "heading": "Our Majestic Sun & Eight Planets",
+            "concept_id": "C_SEG_1",
+            "sentences": [
+              "In the center of our neighborhood sits the Sun! Mercury, Venus, Earth, and Mars are rocky worlds close to home."
+            ],
+            "boardPoints": [
+              {
+                "text": "Sun (Center) -> Mercury, Venus, Earth, Mars (Rocky)",
+                "afterSentence": 0
+              },
+              {
+                "text": "Jupiter, Saturn, Uranus, Neptune (Gas Giants)",
+                "afterSentence": 0
+              }
+            ],
+            "peerQuestion": {
+              "studentIndex": 0,
+              "question": "Excuse me teacher, why does this happen?",
+              "answer": [
+                "That is a wonderful question! Natural laws connect these ideas together."
+              ]
+            },
+            "visual": {
+              "kind": "spotlight",
+              "items": [
+                "Our Majestic Sun & Eight Planets",
+                "Example"
+              ],
+              "caption": "Our Majestic Sun & Eight Planets"
+            }
+          },
+          {
+            "heading": "Why Earth is Special",
+            "concept_id": "C_SEG_2",
+            "sentences": [
+              "Earth is the third planet from the Sun! It has water, fresh air, and life all around us."
+            ],
+            "boardPoints": [
+              {
+                "text": "Earth: The Blue Planet",
+                "afterSentence": 0
+              },
+              {
+                "text": "1. Water & Oceans",
+                "afterSentence": 0
+              },
+              {
+                "text": "2. Breathable Air",
+                "afterSentence": 0
+              },
+              {
+                "text": "3. Friendly Temperature",
+                "afterSentence": 0
+              }
+            ],
+            "peerQuestion": {
+              "studentIndex": 1,
+              "question": "Excuse me teacher, why does this happen?",
+              "answer": [
+                "That is a wonderful question! Natural laws connect these ideas together."
+              ]
+            },
+            "visual": {
+              "kind": "spotlight",
+              "items": [
+                "Why Earth is Special",
+                "Example"
+              ],
+              "caption": "Why Earth is Special"
+            }
+          }
+        ],
+        "doubtSolution": {
+          "spoken": [
+            "Aarav asked why planets stay in circle paths: The gravity of the huge Sun pulls on them like an invisible string!"
+          ],
+          "boardSteps": [
+            "Gravity = Invisible pull of the Sun",
+            "Keeps planets dancing in orbit!"
+          ]
+        },
+        "recap": [
+          "Remember friends: 8 planets orbit the Sun, and our Earth is a very special home!"
+        ],
+        "quiz": [
+          {
+            "question": "How many planets are there in our solar system?",
+            "options": [
+              "8",
+              "9",
+              "7",
+              "10"
+            ],
+            "correctIndex": 0,
+            "explanation": "According to NCERT science, there are 8 official planets orbiting our Sun."
+          }
+        ],
+        "goodbye": "Fantastic learning today! Keep looking at the stars with curiosity. Goodbye!"
+      },
+      "summary": "A teacher-curated exploration of the solar system with interactive quiz and orbit dynamics.",
+      "is_published": true,
+      "published_at": "2026-10-09T09:18:57.592Z",
+      "created_at": "2026-10-09T09:18:57.592Z"
+    }
+  },
+  "teacher_invitations": {},
+  "student_reports": {},
+  "lesson_runs": {}
+}

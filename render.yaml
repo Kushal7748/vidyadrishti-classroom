@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: vidyadrishti-classroom
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm --prefix proxy-server install && npm run build
+    startCommand: node proxy-server/proxy.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_STATIC
+        value: "true"
+      - key: ALLOW_DEMO_AUTH
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
