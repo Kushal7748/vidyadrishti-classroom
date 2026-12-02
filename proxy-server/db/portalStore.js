@@ -35,7 +35,10 @@ if (supabaseUrl && serviceKey && !isRemoteDbDisabled) {
   }
 }
 
-const LOCAL_STORE_FILE = path.join(__dirname, 'local_portal_store.json');
+const SEED_STORE_FILE = path.join(__dirname, 'local_portal_store.json');
+const LOCAL_STORE_FILE = process.env.VERCEL
+  ? '/tmp/vidyadrishti_portal_store.json'
+  : SEED_STORE_FILE;
 
 // In-memory / file-backed fallback state
 let store = {
@@ -49,10 +52,13 @@ let store = {
   lesson_runs: {},
 };
 
-// Load existing local data if present
+// Load existing local data if present (ephemeral /tmp copy first, else committed seed)
 try {
-  if (fs.existsSync(LOCAL_STORE_FILE)) {
-    const raw = fs.readFileSync(LOCAL_STORE_FILE, 'utf-8');
+  const sourceFile = fs.existsSync(LOCAL_STORE_FILE)
+    ? LOCAL_STORE_FILE
+    : SEED_STORE_FILE;
+  if (fs.existsSync(sourceFile)) {
+    const raw = fs.readFileSync(sourceFile, 'utf-8');
     store = Object.assign(store, JSON.parse(raw));
   }
 } catch (e) {

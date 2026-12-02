@@ -1546,6 +1546,7 @@ app.get("/api/metrics", (req, res) => {
 // ── Optional single-service production static hosting (e.g. Render) ───────────
 const DIST_DIR = path.resolve(__dirname, "../dist");
 if (
+  !process.env.VERCEL &&
   (process.env.NODE_ENV === "production" || process.env.SERVE_STATIC === "true") &&
   fs.existsSync(path.join(DIST_DIR, "index.html"))
 ) {
