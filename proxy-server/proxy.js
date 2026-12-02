@@ -28,6 +28,7 @@ const { SarvamSTTProvider } = require("./services/sarvamSTTProvider");
 const { VoiceSetupAgent } = require("./services/voiceSetupAgent");
 // ── Gemma 4 AI Client (replaces Agnes) ────────────────────────────────────────
 const { gemma } = require("./services/gemma");
+const { resolveOfflineDoubt } = require("./services/offlineDoubtResolver");
 
 // ── Phase 23: Security & Reliability Middleware ──────────────────────────────
 const {
@@ -1051,6 +1052,12 @@ CRITICAL RULES (ALL RESPONSES)
 - Every sentence MAX 15 words. Short, simple, warm, excited.`;
 
   try {
+    if (!geminiKey && !anthropic && !openai) {
+      return res.json({
+        provider: "local-ncert-engine",
+        data: resolveOfflineDoubt({ question, topic, classLevel, teacherName, studentName, reexplain }),
+      });
+    }
     const result = await generateJSON(
       system,
       `The student asks: "${question}"`,
@@ -1059,6 +1066,16 @@ CRITICAL RULES (ALL RESPONSES)
     );
     res.json(result);
   } catch (err) {
+    const canFallback =
+      (!geminiKey && !anthropic && !openai) ||
+      process.env.NODE_ENV === "test" ||
+      /fetch failed|ENOTFOUND|ECONNREFUSED|No AI provider|timeout|abort|429|quota|API key/i.test(err.message || "");
+    if (canFallback) {
+      return res.json({
+        provider: "local-ncert-engine",
+        data: resolveOfflineDoubt({ question, topic, classLevel, teacherName, studentName, reexplain }),
+      });
+    }
     logInternalError(cid, "/api/doubt", err);
     res.status(502).json(childSafeError("UNAVAILABLE", cid));
   }

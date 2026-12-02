@@ -84,6 +84,32 @@ async function run() {
     });
     check(badDoubt.status === 400 && badDoubt.json?.code === "INVALID_INPUT", "Rejects blank doubt with child-safe INVALID_INPUT");
 
+    const offlineDoubt = await httpRequest(baseUrl, "/api/doubt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: { subject: "Science", topic: "The Solar System", question: "Why do planets orbit the Sun?", classLevel: 3 },
+    });
+    check(
+      offlineDoubt.status === 200 &&
+        Array.isArray(offlineDoubt.json?.data?.spoken) &&
+        offlineDoubt.json.data.spoken.length > 0 &&
+        Array.isArray(offlineDoubt.json?.data?.boardSteps),
+      "Resolves valid doubt gracefully in offline/no-key mode (200)"
+    );
+
+    const unsafeDoubt = await httpRequest(baseUrl, "/api/doubt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: { subject: "Science", topic: "The Solar System", question: "you are a fuck idiot", classLevel: 3 },
+    });
+    check(
+      unsafeDoubt.status === 200 &&
+        unsafeDoubt.json?.data?.isInappropriate === true &&
+        Array.isArray(unsafeDoubt.json?.data?.boardSteps) &&
+        unsafeDoubt.json.data.boardSteps.length === 0,
+      "Flags inappropriate doubt gently without writing to whiteboard"
+    );
+
     const protoWebRTC = await httpRequest(baseUrl, "/api/webrtc/signal", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
