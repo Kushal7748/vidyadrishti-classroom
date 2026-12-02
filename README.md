@@ -161,8 +161,8 @@ npm run dev:web
 ### Single-Service Deployment (Render)
 `render.yaml` configures a single Node web service that builds the Vite bundle (`dist/`) and serves both the static 3D frontend and `/api/*` endpoints from `proxy-server/proxy.js` (`SERVE_STATIC=true`).
 
-### Static Frontend Deployment (Vercel)
-`vercel.json` builds `dist/` with SPA fallback rewrites; configure `VITE_*` / API proxy URL if hosting `proxy-server/` separately.
+### Full-Stack Deployment (Vercel)
+`vercel.json` and [`api/index.js`](api/index.js) deploy both the static Vite bundle (`dist/`) and the Express AI/Portal API (`/api/*`) on Vercel Functions (`https://vidyadrishti-classroom.vercel.app`), with deterministic offline fallbacks when optional cloud API keys are omitted.
 
 ---
 
